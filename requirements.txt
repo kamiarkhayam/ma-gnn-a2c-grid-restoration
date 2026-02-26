@@ -1,0 +1,16 @@
+# MAGNN - Power Distribution System Recovery
+# Python 3.8+
+
+torch>=1.10
+torch-geometric
+numpy
+pandas
+scipy
+matplotlib
+geopandas
+shapely
+networkx
+scikit-learn
+python-louvain
+tqdm
+seaborn

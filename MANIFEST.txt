@@ -1,0 +1,80 @@
+# Core Repository - MANIFEST
+# Code and data for: "A Graph Neural Network–based Multi-agent Reinforcement Learning Model
+# for Efficient Power Distribution System Recovery After Hurricanes" (RESS, submitted).
+# Authors: Khayambashi, Hasnat, Alemazkoor.
+
+## INPUTS (inputs/)
+# All paths relative to repository root. Partitions and jerry100_hurricane_scenario
+# are auto-created by scripts if missing.
+
+### Data/
+- HURDAT2_Atlantic.csv          - Raw HURDAT2 Atlantic hurricane tracks (from NOAA)
+- filtered_hurdat2_for_GAN.npz  - Filtered hurricane tracks for GAN (run hurricanes_data_cleaning_filtering.py)
+- filtered_hurdat2_dataframe.csv - Same data in CSV format
+
+### Galveston Power System Data/
+- INCORE_EPN_Galveston_NodeData.csv
+- INCORE_EPN_Galveston_Node_Landuse_Pop_Data.csv
+- INCORE_EPN_Galveston_TransmissionConnectivity.csv
+- INCORE_EPN_Galveston_OverheadDistConnectivity.csv
+- INCORE_EPN_Galveston_UndergroundDistConnectivity.csv
+- nodes_final.csv, nodes_final_cumulative.csv
+- dist_lines_final.csv
+- Hospitals_nearest_nodes.csv, etc.
+
+### GIS / Shapefiles
+- Galveston City Shapefile/     - City boundary
+- Galveston Shapefiles/        - Power system, zoning, hospitals, block groups
+- Harris County Shapefiles/     - HCAD boundary
+- tl_2024_us_state/             - US states (for mainland border)
+
+### Other inputs
+- us_mainland_border_coords.csv - Mainland US polygon for hurricane path validation
+- regression_for_holland_model.xlsx - Holland model parameters
+- partitions/ - Graph partitions (Kernighan-Lin); auto-created per NUM_PARTITIONS (e.g. partitions_10.pkl)
+- jerry100_hurricane_scenario/ - Hurricane Jerry scenario; auto-generated on first training/eval run
+  - scenarios_1.pkl
+
+## CODES (codes/)
+
+### hurricane_data/ - Hurricane data processing
+- hurricanes_data_cleaning_filtering.py - Raw HURDAT2 -> filtered npz
+
+### input_building/ - Input preparation and scenario generation
+- gan_hurricane_path_generation.py - GAN for hurricane path generation
+- demand_voll_processing.py       - Node demand and VoLL from land use
+- node_data_to_shp.py             - CSV nodes -> shapefile
+- power_lines_csv_shp.py          - Power lines -> shapefile
+- hazard_generation.py            - Hurricane hazard with Holland model
+- extract_us_coordinates.py       - US mainland border
+- landfall_intensity_dist_fitting.py
+- risk_simulation.py
+- graph_radiality_check.py
+
+### core_modules/ - Shared libraries
+- restoration_functions.py        - Pole/conductor/substation restoration
+- damage_functions.py             - Damage modeling
+
+### training/ - RL training
+- power_system_rl_single_hurricane_a2c_gnn_fullstate.py
+- power_system_rl_single_hurricane_ppo_fullstate.py
+- power_system_rl_single_hurricane_ppo_replay_fullstate.py
+- power_system_rl_single_hurricane_a2c_mlp_fullstate.py
+- power_system_rl_single_hurricane_a2c_cnn_fullstate.py
+
+### baselines/ - Rule-based baselines (not training)
+- rb_component.py
+- rb_landuse.py
+- rb_partitions.py
+- rb_cumulative.py
+- rb_global.py
+
+### optimization/
+- power_system_genetic_hurricane.py (includes timing instrumentation)
+
+### post_processing/ - Evaluation
+- a2c_method_fullstate_evaluation_generic.py
+- ppo_method_fullstate_evaluation_generic.py
+- a2c_mlp_method_fullstate_evaluation_generic.py
+- a2c_cnn_method_fullstate_evaluation_generic.py
+- ppo_replay_method_fullstate_evaluation_generic.py
